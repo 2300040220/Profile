@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>M Chandrasekhar | Secure Login & Resume</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans&display=swap');
+
+body, html {
+  height: 100%;
+  margin: 0;
+  font-family: 'Open Sans', sans-serif;
+  background:
+    linear-gradient(rgba(255,255,255,0.6), rgba(255,255,255,0.6)),
+    url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1400&q=80') no-repeat center center fixed;
+  background-size: cover;
+  color: #24292f;
+  overflow: hidden;
+}
+
+.login-box {
+  background: rgba(255, 255, 255, 0.85);
+  border: 6px solid white;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  padding: 40px 60px 50px 60px;
+  width: 340px;
+  text-align: center;
+  position: relative;
+  margin: auto;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.login-box::before {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  border-radius: 28px;
+  background: white;
+  filter: blur(8px);
+  opacity: 0.25;
+  z-index: -1;
+}
+
+
+  .login-box h2 {
+    font-family: 'Montserrat', sans-serif;
+    margin-bottom: 34px;
+    font-size: 2.4rem;
+    letter-spacing: 0.05em;
+  }
+  .input-group {
+    margin-bottom: 24px;
+    text-align: left;
+  }
+  label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 1rem;
+  }
+  input[type="text"], input[type="password"] {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 1rem;
+    border-radius: 12px;
+    border: 2.5px solid #d0d0f7;
+    transition: border-color 0.3s ease;
+    outline: none;
+  }
+  input[type="text"]:focus, input[type="password"]:focus {
+    border-color: #7d5fff;
+    box-shadow: 0 0 10px #7d5fff66;
+  }
+  .btn-login {
+    background: #7d5fff;
+    color: white;
+    border: none;
+    padding: 14px 0;
+    font-size: 1.2rem;
+    width: 100%;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    transition: background 0.3s ease;
+  }
+  .btn-login:hover {
+    background: #535da0;
+  }
+  .error-message {
+    color: #ff4a4a;
+    margin-top: 16px;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  #resumePage {
+    display: none;
+    max-width: 850px;
+    margin: 40px auto 80px auto;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 6px 32px 2px #8883;
+    padding: 40px 44px 44px 44px;
+    overflow-y: auto;
+    height: calc(100vh - 80px);
+    box-sizing: border-box;
+  }
+
+  header {
+    padding-top: 0;
+    display: flex;
+    align-items: center;
+    border-bottom: 2.5px solid #24292f;
+    margin-bottom: 24px;
+  }
+  .avatar {
+    background: #24292f;
+    border-radius: 100px;
+    width: 92px;
+    height: 92px;
+    font-size: 2.3em;
+    color: #fff;
+    text-align: center;
+    line-height: 92px;
+    margin-right: 28px;
+    font-weight: bold;
+    letter-spacing: 0.1em;
+    user-select: none;
+  }
+  .intro h1 {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 2.6em;
+    margin: 0 0 8px 0;
+    letter-spacing: 0.01em;
+  }
+  .intro p {
+    margin: 0 0 7px 0;
+    font-size: 1.1em;
+    color: #444c;
+    max-width: 600px;
+  }
+  .intro .role {
+    color: #7d5fff;
+    font-weight: bold;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-size: 1.1em;
+    margin-bottom: 14px;
+  }
+  section {
+    margin-bottom: 32px;
+  }
+  h2 {
+    border-left: 6px solid #7d5fff;
+    font-family: 'Montserrat', Arial, sans-serif;
+    padding: 0 0 0 18px;
+    margin-bottom: 16px;
+    font-size: 1.38em;
+    letter-spacing: 0.03em;
+  }
+  ul, .skills-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    margin-bottom: 8px;
+  }
+  .skills-list li {
+    background: #f9f9f9;
+    border: 1.2px solid #7d5fff;
+    border-radius: 16px;
+    padding: 6px 14px;
+    font-size: 1em;
+    user-select: none;
+  }
+  .edu-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .edu-table th, .edu-table td {
+    padding: 9px 12px;
+    text-align: left;
+  }
+  .edu-table th {
+    color: #7d5fff;
+    background: #fafaff;
+    font-weight: 600;
+    user-select: none;
+  }
+  .edu-table td {
+    border-bottom: 1px solid #eee;
+  }
+  .box-list li {
+    margin-bottom: 12px;
+    background: #f6f5fa;
+    border-left: 5px solid #7d5fff;
+    padding: 10px 14px;
+    border-radius: 8px;
+    user-select: none;
+  }
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px 38px;
+    font-size: 1.05em;
+    margin-bottom: 0;
+  }
+  .contact span {
+    color: #7d5fff;
+    font-weight: 600;
+    user-select: none;
+    min-width: 90px;
+    display: inline-block;
+  }
+  .contact a {
+    color: #7d5fff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.15s;
+    user-select: text;
+  }
+  .contact a:hover {
+    color: #535DA0;
+    text-decoration: underline;
+  }
+  footer {
+    text-align:center; 
+    color:#afafaf; 
+    margin-top:44px; 
+    font-size:0.9em;
+    user-select: none;
+  }
+  @media (max-width: 620px) {
+    #resumePage {
+      margin: 20px 5vw 80px 5vw;
+      height:auto;
+      padding: 20px;
+    }
+    header { 
+      flex-direction: column; 
+      align-items: flex-start; 
+    }
+    .avatar { margin: 0 0 12px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOGIN CONTAINER -->
+<div class="login-box" id="loginContainer" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <h2 id="loginTitle">Login</h2>
+  <form id="loginForm" autocomplete="off">
+    <div class="input-group">
+      <label for="username">Username</label>
+      <input autocomplete="off" type="text" id="username" name="username" placeholder="Enter Username" required />
+    </div>
+    <div class="input-group">
+      <label for="password">Password</label>
+      <input autocomplete="off" type="password" id="password" name="password" placeholder="Enter Password" required />
+    </div>
+    <button type="submit" class="btn-login">Log In</button>
+    <div class="error-message" id="errorMsg" role="alert" aria-live="assertive"></div>
+  </form>
+</div>
+
+<!-- RESUME PAGE -->
+<div id="resumePage" role="main" aria-label="Resume Page" tabindex="-1">
+
+  <header>
+    <div class="avatar">MC</div>
+    <div class="intro">
+      <h1>M Chandrasekhar</h1>
+      <div class="role">Embedded Systems Engineer</div>
+      <p>Recent B.Tech graduate in Electronics &amp; Communication Engineering, specializing in Embedded Systems. Passionate about hardware-software integration, IoT, and real-time systems. Skilled in C programming, microcontrollers, and circuit design.</p>
+    </div>
+  </header>
+
+  <section>
+    <h2>Contact</h2>
+    <div class="contact">
+      <div><span>Email:</span> chandrasekhar5726@gmail.com</div>
+      <div><span>Location:</span> Andhrapradesh</div>
+      <div>
+        <span>LinkedIn:</span>
+        <a href="https://www.linkedin.com/in/chandra-sekhar-6835b0329/" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
+      </div>
+      <div>
+        <span>GitHub:</span>
+        <a href="https://github.com/2300040220" target="_blank" rel="noopener noreferrer">GitHub Account</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <table class="edu-table">
+      <tr>
+        <th>2023-2027</th>
+        <td>
+          <b>KL University, Vaddeswaram</b><br />
+          B.Tech in Electronics and Communication Engineering<br />
+          CGPA: 8.7/10
+        </td>
+      </tr>
+      <tr>
+        <th>2021-2023</th>
+        <td>
+          <b>Sri Chaitanya Junior College, Andhra Pradesh</b><br />
+          Intermediate (Class XII), Score: 91.3% (913/1000)
+        </td>
+      </tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Technical Skills</h2>
+    <div>
+      <b>Languages:</b>
+      <ul class="skills-list">
+        <li>C</li>
+        <li>Data Structures</li>
+        <li>Java</li>
+        <li>SQL</li>
+        <li>HTML</li>
+      </ul>
+      <b>Tools:</b>
+      <ul class="skills-list">
+        <li>MS PowerPoint</li>
+        <li>MS Excel</li>
+        <li>Canva</li>
+        <li>EasyEDA</li>
+        <li>STM32CubeIDE</li>
+      </ul>
+      <b>Soft Skills:</b>
+      <ul class="skills-list">
+        <li>Teamwork</li>
+        <li>Communication</li>
+        <li>Problem Solving</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Certifications &amp; Internships</h2>
+    <ul class="box-list">
+      <li>
+        <b>Artificial Intelligence Internship</b><br />
+        EduSkills &amp; Google Developer Community, May-June 2025
+      </li>
+      <li>Artificial Intelligence and Machine Learning Using Python (Industrial Automation) – L1</li>
+      <li>Embedded System Application &amp; IoT Programming</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Academic Projects</h2>
+    <ul class="box-list">
+      <li>
+        <b>Smart Door Lock System - RFID-ESP32:</b><br />
+        Designed an RFID-based door lock system using ESP32, ensuring robust security and access control with role-based authentication. Data is logged to the cloud.
+      </li>
+    </ul>
+  </section>
+
+  <footer>
+    &copy; 2025 M Chandrasekhar | Crafted with passion for Embedded Systems.
+  </footer>
+</div>
+
+<script>
+  const loginForm = document.getElementById('loginForm');
+  const errorMsg = document.getElementById('errorMsg');
+  const loginContainer = document.getElementById('loginContainer');
+  const resumePage = document.getElementById('resumePage');
+
+  loginForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const username = loginForm.username.value.trim();
+    const password = loginForm.password.value.trim();
+
+    if(username === 'sekhar' && password === '913') {
+      errorMsg.textContent = '';
+      loginContainer.style.display = 'none';
+      resumePage.style.display = 'block';
+      document.body.style.background = '#f9f9f9';
+      document.body.style.color = '#24292f';
+      resumePage.focus();
+      // Enable vertical scroll on body for resume page
+      document.body.style.overflowY = 'auto';
+    } else {
+      errorMsg.textContent = 'Invalid username or password.';
+    }
+  });
+</script>
+
+</body>
+</html>
